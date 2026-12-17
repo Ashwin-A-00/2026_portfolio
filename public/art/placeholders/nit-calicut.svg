@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1000" viewBox="0 0 1500 1000" role="img" aria-labelledby="title kind">
+  <title id="title">NIT Calicut</title>
+  <desc id="kind">Research</desc>
+  <defs>
+    <pattern id="contours" width="1500" height="1000" patternUnits="userSpaceOnUse">
+      <path d="M-80 700 C200 560 280 840 560 690 S920 560 1190 700 1510 850 1620 660 M-100 760 C180 620 300 900 580 750 S930 620 1210 760 1500 900 1640 720 M-60 820 C220 680 320 940 600 810 S960 680 1240 820 1510 960 1660 780" fill="none" stroke="#14110F" stroke-opacity=".12" stroke-width="2"/>
+      <text x="70" y="170" fill="#14110F" fill-opacity=".09" font-family="monospace" font-size="20">0110 0101 1001 0010 1011 0100 1101 0011</text>
+      <text x="900" y="910" fill="#14110F" fill-opacity=".09" font-family="monospace" font-size="20">1000 0110 0011 1010 0101 1100 0010</text>
+    </pattern>
+  </defs>
+  <rect width="1500" height="1000" fill="#EDE3CC"/>
+  <rect width="1500" height="1000" fill="url(#contours)"/>
+  <rect x="34" y="34" width="1432" height="932" fill="none" stroke="#14110F" stroke-opacity=".48" stroke-width="2"/>
+  <text x="86" y="120" fill="#14110F" font-family="JetBrains Mono, monospace" font-size="28" letter-spacing="3">Research</text>
+  <text x="86" y="550" fill="#14110F" font-family="Bodoni Moda, serif" font-size="112" font-weight="500">NIT Calicut</text>
+</svg>

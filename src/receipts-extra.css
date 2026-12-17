@@ -1,0 +1,70 @@
+/* Receipt stat block: label left, big number right, one clean row */
+.receipt-stat {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin: 0.45rem 0 0.1rem;
+  padding-top: 0.4rem;
+  border-top: 1px solid rgba(20, 17, 15, 0.35);
+  pointer-events: none;
+  user-select: none;
+}
+
+.receipt-stat-label {
+  font-family: var(--caption);
+  font-size: 0.55rem;
+  letter-spacing: 0.14em;
+  line-height: 1.3;
+  color: rgba(20, 17, 15, 0.65);
+  max-width: 9rem;
+  padding-bottom: 0.35rem;
+}
+
+.receipt-stat-value {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(2.6rem, min(4.2vw, 6.4vh), 3.8rem);
+  line-height: 0.85;
+  letter-spacing: -0.04em;
+  color: var(--blue);
+}
+
+/* Short facts stay on one line so no receipt gets cluttered */
+.receipt-dd {
+  white-space: nowrap;
+}
+
+/* Barcode and QR are links */
+.receipt-scan,
+.receipt-qr-link {
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.receipt-scan:hover,
+.receipt-qr-link:hover {
+  opacity: 0.65;
+}
+
+.receipt-scan:focus-visible,
+.receipt-qr-link:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.receipt-qr-link {
+  display: block;
+  flex-shrink: 0;
+}
+
+/* Slower receipts: more scroll distance per receipt (desktop, motion allowed) */
+@media (min-width: 761px) and (prefers-reduced-motion: no-preference) {
+  #project-receipts.projects {
+    height: 560svh;
+  }
+}
+
+@media (max-width: 760px) { .receipt-dd { white-space: normal; overflow-wrap: anywhere; } .receipt-row { min-width: 0; } }

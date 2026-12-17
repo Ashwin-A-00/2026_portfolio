@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="1000" viewBox="0 0 1500 1000" role="img" aria-labelledby="title">
+  <title id="title">Keltron</title>
+  <rect width="1500" height="1000" fill="#EDE3CC"/>
+  <rect x="34" y="34" width="1432" height="932" fill="none" stroke="#14110F" stroke-width="2"/>
+  <text x="86" y="540" fill="#14110F" font-family="serif" font-size="96">Keltron</text>
+</svg>

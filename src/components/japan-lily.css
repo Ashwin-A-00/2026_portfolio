@@ -1,0 +1,829 @@
+@font-face {
+  font-family: "Japan Noto Serif";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/noto-serif-jp-japan.woff2") format("woff2");
+  unicode-range: U+30A2, U+30A6-30A7, U+30BD, U+30C8, U+30D5, U+4E9C, U+6771;
+}
+
+.japan-lily {
+  --jl-ink: var(--paper);
+  --jl-paper: var(--ink);
+  --jl-blue: var(--blue);
+  --jl-date-blue: var(--jl-blue);
+  --jl-cover-size: clamp(5.5rem, 14vw, 15rem);
+  position: relative;
+  height: var(--jl-scene-height, 550svh);
+  color: var(--jl-paper);
+  background: var(--jl-ink);
+  isolation: isolate;
+  font-family: var(--body);
+}
+
+.japan-lily__stage {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100svh;
+  overflow: hidden;
+  padding: var(--bar) var(--margin) 0;
+  background: var(--jl-ink);
+  color: var(--jl-paper);
+  isolation: isolate;
+  touch-action: pan-y;
+}
+
+.japan-lily__stage::before,
+.japan-lily__stage::after {
+  content: "";
+  position: absolute;
+  z-index: 4;
+  pointer-events: none;
+}
+
+.japan-lily__stage::before {
+  inset: 0;
+  border-block: 1px solid color-mix(in srgb, var(--jl-paper) 12%, transparent);
+  opacity: 0.6;
+}
+
+.japan-lily__stage::after {
+  inset: 0;
+  opacity: 0.08;
+  background-image: repeating-linear-gradient(0deg, transparent 0 3px, color-mix(in srgb, var(--jl-paper) 14%, transparent) 3.5px, transparent 4px);
+  mix-blend-mode: soft-light;
+}
+
+.japan-lily__grain {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  opacity: 0.14;
+  pointer-events: none;
+  background-image: repeating-linear-gradient(117deg, transparent 0 5px, color-mix(in srgb, var(--jl-paper) 8%, transparent) 5.5px, transparent 6px);
+  mix-blend-mode: soft-light;
+}
+
+.japan-lily__flower {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.japan-lily__flower[hidden] {
+  display: none;
+}
+
+.japan-lily__counter {
+  position: absolute;
+  z-index: 6;
+  top: calc(var(--bar) + 1.3rem);
+  right: var(--margin);
+  color: var(--jl-paper);
+  font-family: var(--caption);
+  font-size: 0.68rem;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+
+.japan-lily__nav {
+  position: absolute;
+  z-index: 8;
+  top: 50%;
+  right: var(--margin);
+  display: grid;
+  justify-items: end;
+  gap: 0.75rem;
+  transform: translateY(-50%);
+  transition: opacity 260ms ease, visibility 0s;
+}
+
+.japan-lily__nav--hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 260ms ease, visibility 0s linear 260ms;
+}
+
+.japan-lily__nav button {
+  display: flex;
+  min-width: 2rem;
+  min-height: 1.35rem;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  padding: 0.25rem 0;
+  border: 0;
+  background: transparent;
+  color: var(--jl-paper);
+  cursor: pointer;
+  font: inherit;
+}
+
+.japan-lily__tick {
+  display: block;
+  width: 0.9rem;
+  height: 1px;
+  flex: none;
+  background: currentColor;
+  opacity: 0.56;
+  transition: width 420ms cubic-bezier(0.16, 1, 0.3, 1), opacity 260ms ease;
+}
+
+.japan-lily__nav button[aria-current="step"] .japan-lily__tick {
+  width: 2rem;
+  opacity: 1;
+}
+
+.japan-lily__nav-label {
+  position: absolute;
+  right: 2.8rem;
+  color: var(--jl-paper);
+  font-family: var(--caption);
+  font-size: 0.62rem;
+  opacity: 0;
+  transform: translateX(0.3rem);
+  transition: opacity 220ms ease, transform 220ms ease;
+}
+
+.japan-lily__nav button:hover .japan-lily__nav-label,
+.japan-lily__nav button:focus-visible .japan-lily__nav-label,
+.japan-lily__nav button[aria-current="step"] .japan-lily__nav-label {
+  opacity: 1;
+  transform: none;
+}
+
+.japan-lily__nav button:focus-visible,
+.japan-lily__links a:focus-visible {
+  outline: 1px solid var(--jl-paper);
+  outline-offset: 4px;
+}
+
+.japan-lily__frame {
+  position: absolute;
+  z-index: 5;
+  inset: var(--bar) 0 0;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 520ms cubic-bezier(0.16, 1, 0.3, 1), visibility 520ms;
+}
+
+.japan-lily__frame.is-active {
+  opacity: 1;
+  visibility: visible;
+}
+
+.japan-lily__cover {
+  justify-items: center;
+}
+
+.japan-lily__float {
+  position: absolute;
+  margin: 0;
+  color: var(--jl-paper);
+  font-family: var(--caption);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.japan-lily__float--prominent {
+  font-size: clamp(0.95rem, 1.3vw, 1.2rem);
+  font-weight: 500;
+  letter-spacing: 0.1em;
+}
+
+.japan-lily__float--tl {
+  top: 1.3rem;
+  left: var(--margin);
+}
+
+.japan-lily__float--sub {
+  top: 3.15rem;
+  left: var(--margin);
+}
+
+.japan-lily__float--tr {
+  top: 3.15rem;
+  right: var(--margin);
+  text-align: right;
+}
+
+.japan-lily__float--bl {
+  bottom: 2.8rem;
+  left: var(--margin);
+}
+
+.japan-lily__float--br {
+  bottom: 2.8rem;
+  right: var(--margin);
+  text-align: right;
+}
+
+.japan-lily__float--bc {
+  bottom: 2.8rem;
+  left: 50%;
+  text-align: center;
+  transform: translateX(-50%);
+}
+
+.japan-lily__float--blue {
+  color: var(--jl-date-blue);
+}
+
+html[data-theme="dark"] .japan-lily {
+  --jl-date-blue: #8499F5;
+}
+
+.japan-lily__cover-hero {
+  position: absolute;
+  top: 70%;
+  left: 50%;
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+  width: min(100%, 60rem);
+  transform: translate(-50%, -50%);
+}
+
+.japan-lily__yonago {
+  display: flex;
+  margin: 0;
+  color: var(--jl-paper);
+  font-family: var(--jl-display);
+  font-size: var(--jl-cover-size);
+  font-weight: 400;
+  line-height: 0.84;
+  white-space: nowrap;
+}
+
+.japan-lily__cover-role,
+.japan-lily__cover-jp {
+  margin: 0;
+  font-family: var(--caption);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.japan-lily__cover-jp {
+  text-transform: none;
+}
+
+.japan-lily__letter {
+  display: inline-block;
+  opacity: 0;
+}
+
+.japan-lily__cover.is-active .japan-lily__letter {
+  animation: japan-lily-rise 900ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.japan-lily__yonago.is-split .japan-lily__letter:first-child,
+.japan-lily__yonago.is-split .japan-lily__letter:last-child {
+  animation: none;
+  opacity: 0;
+}
+
+.japan-lily__morph {
+  position: absolute;
+  z-index: 6;
+  inset: 0;
+  color: var(--jl-paper);
+  font-family: var(--jl-display);
+  font-size: var(--jl-cover-size);
+  font-weight: 400;
+  line-height: 0.84;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 520ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.japan-lily__morph.is-active {
+  opacity: 1;
+}
+
+.japan-lily__morph span {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: inline-block;
+  transform-origin: 0 0;
+  transition: transform 480ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.japan-lily__letter:nth-child(1) { animation-delay: 80ms; }
+.japan-lily__letter:nth-child(2) { animation-delay: 145ms; }
+.japan-lily__letter:nth-child(3) { animation-delay: 210ms; }
+.japan-lily__letter:nth-child(4) { animation-delay: 275ms; }
+.japan-lily__letter:nth-child(5) { animation-delay: 340ms; }
+.japan-lily__letter:nth-child(6) { animation-delay: 405ms; }
+
+@keyframes japan-lily-rise {
+  from { opacity: 0; transform: translateY(0.35em); }
+  to { opacity: 1; transform: none; }
+}
+
+.japan-lily__crown p {
+  position: absolute;
+  bottom: 7vh;
+  left: 0;
+  margin: 0;
+  font-family: var(--caption);
+  font-size: 0.75rem;
+}
+
+.japan-lily__flanks {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  margin: 0;
+  color: var(--jl-paper);
+  font-family: var(--jl-display);
+  font-size: clamp(6rem, 9vw, 11rem);
+  font-weight: 400;
+  line-height: 0.84;
+  transform: translate(-50%, -50%);
+}
+
+.japan-lily__flanks span {
+  position: absolute;
+  top: 50%;
+  opacity: 0;
+  transition: transform 900ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.japan-lily__flanks span:first-child {
+  right: 0;
+  transform: translate(-24vw, -50%);
+}
+
+.japan-lily__flanks span:last-child {
+  transform: translate(24vw, -50%);
+}
+
+.japan-lily__crown.is-active .japan-lily__flanks span:first-child {
+  transform: translate(-24vw, -50%);
+}
+
+.japan-lily__crown.is-active .japan-lily__flanks span:last-child {
+  transform: translate(24vw, -50%);
+}
+
+.japan-lily__facts {
+  display: block;
+  padding: 0;
+  transition: opacity 900ms cubic-bezier(0.16, 1, 0.3, 1), visibility 900ms;
+}
+
+.japan-lily__facts-grid {
+  position: absolute;
+  top: 0;
+  right: clamp(3.5rem, 6vw, 7rem);
+  bottom: 0;
+  left: clamp(3.5rem, 6vw, 7rem);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: clamp(0.5rem, 1.2vw, 1.5rem);
+}
+
+.japan-lily__facts-col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  font-family: var(--caption);
+  font-size: clamp(1.05rem, 1.9vw, 1.55rem);
+  letter-spacing: 0.05em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  transform: translateY(-6vh);
+}
+
+.japan-lily__facts-col p {
+  margin: 0;
+}
+
+.japan-lily__facts-col--left {
+  align-items: flex-start;
+  text-align: left;
+}
+
+.japan-lily__facts-col--right {
+  align-items: flex-end;
+  text-align: right;
+}
+
+.japan-lily__facts-col--left p:nth-child(-n + 2),
+.japan-lily__facts-col--right p:nth-child(-n + 2) {
+  font-size: clamp(2rem, 4vw, 3.6rem);
+}
+
+.japan-lily__facts-col--left p:nth-child(5),
+.japan-lily__facts-col--right p:nth-child(5) {
+  font-size: clamp(0.7rem, 1.1vw, 0.95rem);
+}
+
+.japan-lily__facts-col--centre {
+  align-items: center;
+  gap: 0.55rem;
+  text-align: center;
+  transform: translateY(9vh);
+}
+
+.japan-lily__facts-toa {
+  font-family: var(--jl-display);
+  font-size: clamp(5rem, 12.5vw, 12.5rem);
+  font-weight: 400;
+  line-height: 0.84;
+  letter-spacing: 0.02em;
+}
+
+.japan-lily__facts-software {
+  font-size: 0.9rem;
+  letter-spacing: 0.2em;
+}
+
+.japan-lily__facts-bottom {
+  position: absolute;
+  right: var(--margin);
+  bottom: 3.5vh;
+  left: var(--margin);
+  margin: 0;
+  font-family: var(--caption);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.japan-lily__route h2,
+.japan-lily__bloom h2 {
+  display: grid;
+  margin: 0;
+  font-family: var(--jl-display);
+  font-weight: 400;
+  line-height: 0.78;
+}
+
+.japan-lily__route h2 {
+  position: absolute;
+  top: 8%;
+  left: 50%;
+  justify-items: center;
+  font-size: clamp(4rem, 7.5rem, 9vw);
+  transform: translateX(-50%);
+}
+
+.japan-lily__route h2 span:nth-child(2) {
+  font-size: 0.52em;
+  line-height: 1.05;
+}
+
+.japan-lily__route p,
+.japan-lily__bloom p {
+  margin: 2rem 0 0;
+  font-family: var(--caption);
+  font-size: 0.72rem;
+}
+
+.japan-lily__route p {
+  position: absolute;
+  top: 43%;
+  left: 50%;
+  margin: 0;
+  transform: translateX(-50%);
+}
+
+.japan-lily__bloom {
+  justify-items: start;
+  padding-left: 6vw;
+}
+
+.japan-lily__bloom h2 {
+  font-size: 7.5rem;
+}
+
+.japan-lily__bloom h2 span:nth-child(2) {
+  margin-left: 0.55em;
+}
+
+.japan-lily__bloom h2 span:nth-child(3) {
+  margin-left: 1.08em;
+}
+
+.japan-lily__bloom p {
+  margin-top: 1.6rem;
+  margin-left: 0.4rem;
+}
+
+.japan-lily__close-line {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.25em;
+  max-width: 85vw;
+  margin: 0;
+  font-family: var(--jl-display);
+  font-size: 3.3rem;
+  line-height: 1.15;
+  text-align: center;
+}
+
+.japan-lily__close-line i {
+  color: var(--jl-blue);
+  font-style: normal;
+}
+
+.japan-lily__pin-word {
+  position: relative;
+  display: inline-block;
+}
+
+.japan-lily__map-mark {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 13.75rem;
+  height: 13.75rem;
+  overflow: visible;
+  fill: none;
+  stroke: var(--jl-paper);
+  stroke-width: 0.7;
+  transform: translate(-50%, -50%);
+}
+
+.japan-lily__map-mark circle,
+.japan-lily__map-mark path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.japan-lily__frame.is-active .japan-lily__map-mark circle {
+  animation: japan-lily-draw 1.2s 180ms ease-out forwards;
+}
+
+.japan-lily__frame.is-active .japan-lily__map-mark path {
+  animation: japan-lily-draw 700ms 900ms ease-out forwards;
+}
+
+@keyframes japan-lily-draw {
+  to { stroke-dashoffset: 0; }
+}
+
+.japan-lily__links {
+  position: absolute;
+  right: 0;
+  bottom: 3.5vh;
+  left: 0;
+  display: flex;
+  justify-content: center;
+  gap: clamp(1.2rem, 4vw, 4rem);
+  font-family: var(--caption);
+  font-size: 0.72rem;
+  pointer-events: auto;
+}
+
+.japan-lily__links a,
+.japan-lily__links span {
+  color: inherit;
+  text-underline-offset: 0.25em;
+}
+
+.japan-lily__links span[aria-disabled="true"] {
+  opacity: 0.58;
+  text-decoration: underline dotted;
+  text-underline-offset: 0.25em;
+}
+
+@media (max-height: 640px) and (min-width: 761px) {
+  .japan-lily__cover-hero {
+    top: 62%;
+  }
+}
+
+@media (max-width: 760px) {
+  .japan-lily__nav {
+    display: none;
+  }
+
+  .japan-lily__counter {
+    top: calc(var(--bar) + 1rem);
+  }
+
+  .japan-lily__stage {
+    padding-inline: 1.25rem;
+  }
+
+  .japan-lily {
+    --jl-cover-size: 8rem;
+  }
+
+  .japan-lily__float {
+    font-size: 0.56rem;
+    letter-spacing: 0.04em;
+  }
+
+  .japan-lily__float--bl,
+  .japan-lily__float--br {
+    bottom: 1.8rem;
+  }
+
+  .japan-lily__float--bc {
+    bottom: 4.6rem;
+  }
+
+  .japan-lily__facts-grid {
+    right: 3rem;
+    left: 3rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: auto auto;
+    align-content: center;
+    gap: 1.4rem 1rem;
+  }
+
+  .japan-lily__facts-col--centre {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+
+  .japan-lily__facts-col--left {
+    grid-column: 1;
+    grid-row: 2;
+  }
+
+  .japan-lily__facts-col--right {
+    grid-column: 2;
+    grid-row: 2;
+  }
+
+  .japan-lily__facts-col--centre {
+    transform: none;
+  }
+
+  .japan-lily__facts-toa {
+    font-size: 4.8rem;
+  }
+
+  .japan-lily__facts-col {
+    font-size: 0.8rem;
+    letter-spacing: 0.04em;
+    transform: translateY(-2vh);
+  }
+
+  .japan-lily__facts-col--left p:nth-child(-n + 2),
+  .japan-lily__facts-col--right p:nth-child(-n + 2) {
+    font-size: 1.6rem;
+  }
+
+  .japan-lily__facts-col--left p:nth-child(5),
+  .japan-lily__facts-col--right p:nth-child(5) {
+    font-size: 0.58rem;
+  }
+
+  .japan-lily__facts-bottom {
+    right: 1.25rem;
+    left: 1.25rem;
+    bottom: 2.5vh;
+    font-size: 0.58rem;
+    white-space: normal;
+  }
+
+  .japan-lily__route h2,
+  .japan-lily__bloom h2 {
+    font-size: 5.2rem;
+  }
+
+  .japan-lily__route h2 {
+    top: 7%;
+  }
+
+  .japan-lily__route p {
+    top: 39%;
+  }
+
+  .japan-lily__bloom {
+    padding-left: 0;
+  }
+
+  .japan-lily__close-line {
+    font-size: 2.2rem;
+  }
+
+  .japan-lily__map-mark {
+    width: 10rem;
+    height: 10rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .japan-lily {
+    --jl-cover-size: 5rem;
+  }
+
+  .japan-lily__flanks {
+    font-size: 5.5rem;
+  }
+
+  .japan-lily__flanks span:first-child,
+  .japan-lily__crown.is-active .japan-lily__flanks span:first-child {
+    transform: translate(-27vw, -50%);
+  }
+
+  .japan-lily__flanks span:last-child,
+  .japan-lily__crown.is-active .japan-lily__flanks span:last-child {
+    transform: translate(27vw, -50%);
+  }
+
+  .japan-lily__route h2,
+  .japan-lily__bloom h2 {
+    font-size: 4rem;
+  }
+
+  .japan-lily__close-line {
+    font-size: 1.8rem;
+  }
+
+  .japan-lily__facts-toa {
+    font-size: 4.5rem;
+  }
+
+  .japan-lily__facts-col {
+    font-size: 0.72rem;
+    transform: none;
+  }
+
+  .japan-lily__facts-col--left p:nth-child(-n + 2),
+  .japan-lily__facts-col--right p:nth-child(-n + 2) {
+    font-size: 1.4rem;
+  }
+
+  .japan-lily__facts-col--left p:nth-child(5),
+  .japan-lily__facts-col--right p:nth-child(5) {
+    font-size: 0.52rem;
+  }
+}
+
+html:not([data-theme="dark"]) .japan-lily__stage::after,
+html:not([data-theme="dark"]) .japan-lily__grain {
+  mix-blend-mode: multiply;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .japan-lily {
+    height: auto !important;
+  }
+
+  .japan-lily__stage {
+    position: relative;
+    height: auto;
+    min-height: 0;
+    overflow: visible;
+  }
+
+  .japan-lily__flower {
+    position: sticky;
+    top: 0;
+    height: 100svh;
+    margin-bottom: -100svh;
+  }
+
+  .japan-lily__frame {
+    position: relative;
+    inset: auto;
+    min-height: 100svh;
+    padding-block: var(--bar);
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .japan-lily__letter,
+  .japan-lily__frame.is-active .japan-lily__map-mark circle,
+  .japan-lily__frame.is-active .japan-lily__map-mark path {
+    animation: none;
+    opacity: 1;
+    stroke-dashoffset: 0;
+  }
+
+  .japan-lily__frame,
+  .japan-lily__facts,
+  .japan-lily__nav,
+  .japan-lily__nav--hidden,
+  .japan-lily__nav-label,
+  .japan-lily__tick {
+    transition: none;
+  }
+}
